@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Wiki Burger preview</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Arabic','Noto Sans',sans-serif}
+  body{background:#F02908;width:390px;height:844px;overflow:hidden}
+  .screen{width:390px;height:844px;display:flex;flex-direction:column;background:#F02908}
+  .toprow{display:flex;justify-content:flex-end;align-items:center;padding:14px 20px 0}
+  .toprow.between{justify-content:space-between}
+  .brand{color:#fff;font-size:23px;font-weight:900;letter-spacing:.2px;direction:ltr;text-align:center;line-height:1.15;text-shadow:2px 2px 0 #111}
+  .lang{display:flex;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px;direction:ltr}
+  .lang span{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;color:#fff}
+  .lang .on{background:#fff;color:#F02908}
+  .mascot{display:block;margin:0 auto}
+  /* slogan display lockup: heavy stacked line + rotated sticker badge */
+  .lockup{text-align:center;transform:rotate(-2deg)}
+  .lock-line{font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;font-weight:900;color:#fff;font-size:38px;line-height:1.2;text-shadow:3px 3px 0 #111}
+  .lock-badge{display:inline-block;background:#111;color:#fff;border:3px solid #fff;border-radius:999px;padding:0 18px 4px;font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;font-weight:900;font-size:20px;line-height:1.35;box-shadow:3px 3px 0 rgba(0,0,0,.35);margin-top:5px}
+  .lockup.en .lock-line{font-size:29px;letter-spacing:.5px}
+  .lockup.en .lock-badge{letter-spacing:2px;padding:1px 18px 3px}
+  .lockup.lg .lock-line{font-size:41px}
+  .lockup.lg.en .lock-line{font-size:31px}
+  .lockup.lg .lock-badge{font-size:21px}
+  .lockup.md .lock-line{font-size:27px;text-shadow:2.5px 2.5px 0 #111}
+  .lockup.md.en .lock-line{font-size:22px}
+  .lockup.md .lock-badge{font-size:15px;border-width:2.5px;padding:0 14px 3px;margin-top:4px}
+  .lockup.sm .lock-line{font-size:23px;text-shadow:2px 2px 0 #111}
+  .lockup.sm.en .lock-line{font-size:19px}
+  .lockup.sm .lock-badge{font-size:13.5px;border-width:2.5px;padding:0 12px 2px;margin-top:3px}
+  /* header block never shrinks: flex squeeze must not eat the red gap
+     between the slogan badge and the sheet (register bug) */
+  .screen>*:not(.sheet):not(.home-sheet):not(.ob-body):not(.spacer){flex:none}
+  .sheet{flex:1;min-height:0;background:#FFF8F4;border-radius:36px 36px 0 0;padding:24px 24px 20px}
+  h1{font-size:27px;font-weight:900;color:#111}
+  .sub{color:#6B6B6B;font-size:15px;margin-top:6px;line-height:1.45}
+  .field{margin-top:16px}
+  .field label{display:block;font-size:15px;font-weight:700;color:#111;margin:0 8px 8px}
+  .input{height:52px;background:#fff;border:1px solid #E8DDD8;border-radius:999px;display:flex;align-items:center;padding:0 20px;color:#B7A9A3;font-size:15px;justify-content:space-between}
+  .btn{height:56px;background:#F02908;color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;margin-top:14px}
+  .btn.white{background:#fff;color:#F02908}
+  .btn.outline{background:transparent;color:#F02908;border:1.6px solid #F02908;font-size:16px}
+  .btn.blackline{background:transparent;color:#111;border:1.4px solid #111;font-size:16px}
+  .switch{text-align:center;margin-top:18px;color:#6B6B6B;font-size:15px}
+  .switch b{color:#F02908}
+  .terms{display:flex;gap:10px;align-items:flex-start;margin-top:14px;color:#6B6B6B;font-size:14px;line-height:1.4}
+  .box{width:22px;height:22px;flex:none;border:2px solid #999;border-radius:5px;margin-top:1px}
+  .terms b{color:#F02908}
+  .forgot{text-align:end;margin-top:10px}
+  .forgot a{color:#F02908;font-weight:700;font-size:15px;text-decoration:none}
+  .splash{align-items:center;justify-content:center;text-align:center}
+  .spacer{flex:1}
+  .skip{color:#fff;font-size:16px;font-weight:700}
+  .ob-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px;text-align:center}
+  .ob-body p{color:rgba(255,255,255,.95);font-size:17px;font-weight:700;margin-top:16px;line-height:1.55}
+  .dots{display:flex;gap:8px;justify-content:center;margin:6px 0 20px;direction:ltr}
+  .dots i{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.45)}
+  .dots i.on{width:30px;background:#fff}
+  .ob-btn{padding:0 24px 26px}
+  .mailicon{text-align:center;font-size:50px;color:#F02908;line-height:1}
+  .center{text-align:center}
+  .signout{text-align:center;margin-top:16px;color:#6B6B6B;font-weight:700;font-size:15px}
+  .home-sheet{flex:1;background:#FFF8F4;border-radius:36px 36px 0 0;padding:30px 24px 24px;display:flex;flex-direction:column}
+  .email-line{color:#6B6B6B;margin-top:8px;font-size:15px;direction:ltr;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const screen = q.get('screen') || 'login';
+const lang = q.get('lang') || 'ar';
+const ar = lang === 'ar';
+document.documentElement.lang = lang;
+document.documentElement.dir = ar ? 'rtl' : 'ltr';
+const t = (a,e)=> ar?a:e;
+
+const langPill = `<div class="lang"><span class="${ar?'on':''}">عربي</span><span class="${ar?'':'on'}">EN</span></div>`;
+const lockup = (cls='')=>`<div class="lockup ${cls} ${ar?'':'en'}"><div class="lock-line">${t('أجمد برجر','BOLDEST BURGER')}</div><div class="lock-badge">${t('في بنها','IN BANHA')}</div></div>`;
+const header = (mascotH, lockCls='md', brandSize=23, topPad=14, bottomGap=24)=>`
+  <div class="toprow" style="padding-top:${topPad}px">${langPill}</div>
+  <img class="mascot" src="wiki_mascot_cropped.jpg" style="height:${mascotH}px">
+  <div class="brand" style="font-size:${brandSize}px">Wiki Burger</div>
+  <div style="height:7px"></div>${lockup(lockCls)}
+  <div style="height:${bottomGap}px"></div>`;
+const field = (label,hint,eye)=>`
+  <div class="field"><label>${label}</label>
+  <div class="input"><span>${hint}</span>${eye?'<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>':''}</div></div>`;
+
+let html='';
+if(screen==='splash'){
+  html=`<div class="screen splash"><div class="spacer"></div>
+    <img class="mascot" src="wiki_mascot_cropped.jpg" style="height:285px">
+    <div class="brand" style="font-size:30px;margin-top:12px">Wiki Burger</div>
+    <div style="height:14px"></div>${lockup('lg')}
+    <div class="spacer"></div><div style="height:28px"></div></div>`;
+}
+else if(screen==='onboarding'){
+  html=`<div class="screen">
+    <div class="toprow between"><div class="skip">${t('تخطي','Skip')}</div>${langPill}</div>
+    <div class="ob-body">
+      <img class="mascot" src="wiki_mascot_cropped.jpg" style="height:255px">
+      <div style="height:22px"></div>
+      ${lockup('lg')}
+      <p>${t('قطمة واحدة… وهتفهم ليه الكل بيتكلم عنه',"One bite and you'll get the hype")}</p>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div class="ob-btn"><div class="btn white" style="margin-top:0">${t('التالي','Next')}</div></div>
+  </div>`;
+}
+else if(screen==='login'){
+  html=`<div class="screen">${header(148,'md',22)}
+    <div class="sheet">
+      <h1>${t('أهلاً بيك تاني','Welcome back')}</h1>
+      <div class="sub">${t('سجل دخولك وكمل طلبك','Sign in and continue your order')}</div>
+      ${field(t('البريد الإلكتروني','Email address'),'example@mail.com')}
+      ${field(t('كلمة المرور','Password'),t('اكتب كلمة المرور','Enter your password'),true)}
+      <div class="forgot"><a>${t('نسيت كلمة المرور؟','Forgot password?')}</a></div>
+      <div class="btn">${t('تسجيل الدخول','Sign in')}</div>
+      <div class="switch">${t('معندكش حساب؟ ',"Don't have an account? ")}<b>${t('إنشاء حساب','Create account')}</b></div>
+    </div></div>`;
+}
+else if(screen==='register'){
+  html=`<div class="screen">${header(88,'sm',21,4,30)}
+    <div class="sheet" style="padding-top:12px">
+      <h1>${t('إنشاء حساب','Create account')}</h1>
+      <div class="sub">${t('حسابك في دقيقة، والبرجر علينا','Your account in a minute, the burger is on us')}</div>
+      <style>.field{margin-top:7px}.field label{margin-bottom:4px;font-size:14px}.input{height:46px}h1{font-size:25px}.sub{font-size:14px;margin-top:3px}.terms{margin-top:8px}.btn{height:52px;margin-top:8px}</style>
+      ${field(t('الاسم بالكامل','Full name'),t('اكتب اسمك','Enter your name'))}
+      ${field(t('البريد الإلكتروني','Email address'),'example@mail.com')}
+      ${field(t('كلمة المرور','Password'),t('اكتب كلمة المرور','Enter your password'),true)}
+      ${field(t('تأكيد كلمة المرور','Confirm password'),t('اكتب كلمة المرور تاني','Enter your password again'),true)}
+      <div class="terms"><div class="box"></div><div>${t('أوافق على ','I agree to the ')}<b>${t('الشروط والأحكام','Terms &amp; Conditions')}</b>${t(' و',' and ')}<b>${t('سياسة الخصوصية','Privacy Policy')}</b></div></div>
+      <div class="btn">${t('إنشاء حساب','Sign up')}</div>
+      <div class="switch" style="margin-top:10px">${t('عندك حساب؟ ','Already have an account? ')}<b>${t('تسجيل الدخول','Sign in')}</b></div>
+    </div></div>`;
+}
+else if(screen==='forgot'){
+  html=`<div class="screen">${header(132,'md',22)}
+    <div class="sheet">
+      <h1>${t('نسيت كلمة المرور؟','Forgot password?')}</h1>
+      <div class="sub">${t('اكتب إيميلك وهنبعتلك لينك تغير بيه كلمة المرور','Enter your email and we will send you a reset link')}</div>
+      ${field(t('البريد الإلكتروني','Email address'),'example@mail.com')}
+      <div class="btn" style="margin-top:24px">${t('ابعت لينك التغيير','Send reset link')}</div>
+      <div class="switch"><b>${t('رجوع لتسجيل الدخول','Back to sign in')}</b></div>
+    </div></div>`;
+}
+else if(screen==='verify'){
+  html=`<div class="screen">${header(138,'md',22)}
+    <div class="sheet">
+      <div class="mailicon">✉</div>
+      <h1 class="center" style="margin-top:14px">${t('أكد إيميلك','Verify your email')}</h1>
+      <div class="sub center" style="line-height:1.6">${t('بعتنا لينك تأكيد على ahmed@mail.com<br>افتح اللينك وبعدين ارجع هنا، بص كمان في السبام','We sent a verification link to ahmed@mail.com<br>Open the link, then come back here. Check spam too.')}</div>
+      <div class="btn" style="margin-top:26px">${t('أنا أكدت الإيميل','I verified my email')}</div>
+      <div class="btn outline">${t('إعادة إرسال','Resend email')}</div>
+      <div class="signout">${t('تسجيل الخروج','Sign out')}</div>
+    </div></div>`;
+}
+else if(screen==='home'){
+  html=`<div class="screen">
+    <div class="toprow">${langPill}</div>
+    <img class="mascot" src="wiki_mascot_cropped.jpg" style="height:215px">
+    <div class="brand" style="font-size:22px">Wiki Burger</div>
+    <div style="height:9px"></div>${lockup('md')}
+    <div style="height:24px"></div>
+    <div class="home-sheet">
+      <h1 class="center" style="font-size:30px">${t('أهلاً يا أحمد','Hey, Ahmed')}</h1>
+      <div class="email-line">ahmed@mail.com</div>
+      <div class="spacer"></div>
+      <div class="btn blackline" style="margin-top:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" style="vertical-align:-3px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>&nbsp; ${t('تسجيل الخروج','Sign out')}</div>
+    </div></div>`;
+}
+document.getElementById('app').innerHTML = html;
+</script>
+</body>
+</html>
